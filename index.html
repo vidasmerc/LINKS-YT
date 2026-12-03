@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VIDASMERC — wywiady, video, kontakt</title>
+<meta name="description" content="VIDASMERC ODKRYWA — dark documentary. Wszystkie wywiady w jednym miejscu. Video komercyjne: vidasmerc@gmail.com">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="VIDASMERC ODKRYWA">
+<meta property="og:description" content="Wszystkie wywiady w jednym miejscu · 9 rozmów">
+<meta property="og:image" content="https://i.ytimg.com/vi/zZwklt858ik/hqdefault.jpg">
+<style>
+@font-face{font-family:Black;src:url(fonts/Inter-UI-Black.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Serif;src:url(fonts/PlayfairDisplay-Italic-VF.ttf) format("truetype");font-style:italic;font-display:swap}
+:root{--bg:#050505;--fg:#f4f2f0;--mute:#8d8a88;--hal:255,74,34}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{color:var(--fg);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;
+  background:radial-gradient(120% 70% at 50% 0%,#1a1716 0%,#0a0909 45%,var(--bg) 80%);-webkit-font-smoothing:antialiased}
+/* film grain + vignette */
+body::before{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:9;opacity:.11;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;box-shadow:inset 0 0 160px 40px #000}
+main{max-width:540px;margin:0 auto;padding:44px 18px 60px;position:relative}
+.glow{text-shadow:0 0 1px rgba(var(--hal),.9),0 0 10px rgba(var(--hal),.55),0 0 28px rgba(var(--hal),.25)}
+
+header{text-align:center;margin-bottom:28px}
+.logo{font-family:Black,Impact,sans-serif;font-size:clamp(46px,14vw,74px);letter-spacing:-.045em;line-height:.9}
+.sub{font-family:Serif,Georgia,serif;font-style:italic;font-size:30px;margin-top:2px;color:#e9e4e0}
+.tag{margin-top:12px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+
+.row{display:flex;gap:10px;margin:22px 0 34px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 10px;border:1px solid #2b2827;border-radius:14px;
+  color:var(--fg);text-decoration:none;font-family:Black,sans-serif;font-size:15px;letter-spacing:.02em;text-transform:uppercase;
+  background:linear-gradient(#141212,#0b0a0a);transition:box-shadow .25s,border-color .25s}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn:hover,.btn:active{border-color:rgba(var(--hal),.7);box-shadow:0 0 0 1px rgba(var(--hal),.25),0 0 22px rgba(var(--hal),.28)}
+
+h2{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-family:Black,sans-serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+h2 i{font-family:Serif,serif;letter-spacing:0;text-transform:none;font-size:18px;color:var(--fg)}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#2d2a29,transparent)}
+
+.ep{display:flex;gap:14px;align-items:center;padding:10px;margin-bottom:10px;border-radius:16px;text-decoration:none;color:var(--fg);
+  border:1px solid #1d1b1a;background:#0c0b0b;transition:border-color .25s,box-shadow .25s,transform .15s}
+.ep:hover,.ep:active{border-color:rgba(var(--hal),.55);box-shadow:0 0 26px rgba(var(--hal),.18)}
+.ep:active{transform:scale(.985)}
+.th{position:relative;flex:0 0 42%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111}
+.th img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.25) brightness(.92);transition:filter .3s}
+.ep:hover .th img{filter:grayscale(1) contrast(1.3) brightness(1.02) drop-shadow(0 0 6px rgba(var(--hal),.6))}
+.th::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 0 30px rgba(0,0,0,.55)}
+.dur{position:absolute;right:6px;bottom:6px;z-index:1;font:700 11px/1 system-ui,sans-serif;padding:4px 6px;border-radius:6px;background:rgba(0,0,0,.75)}
+.tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tx b{font-family:Black,sans-serif;font-weight:400;font-size:16px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.05}
+.tx i{font-family:Serif,Georgia,serif;font-size:15px;color:#cfcac6;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+.ep.big{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;margin-bottom:30px}
+.ep.big .th{flex:none;width:100%;border-radius:0}
+.ep.big .tx{padding:14px 16px 18px}
+.ep.big .tx b{font-size:24px}
+.ep.big .tx i{font-size:18px;-webkit-line-clamp:4}
+.new{align-self:flex-start;font:800 10px/1 system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;padding:6px 8px;border-radius:6px;
+  color:#fff;background:rgba(var(--hal),.16);border:1px solid rgba(var(--hal),.55);box-shadow:0 0 14px rgba(var(--hal),.3);margin-bottom:4px}
+
+.collab{margin-top:36px;padding:22px 18px;border-radius:18px;border:1px solid #2a2726;text-align:center;
+  background:radial-gradient(90% 120% at 50% 0%,rgba(var(--hal),.09),transparent 60%),#0b0a0a}
+.collab .big{font-family:Black,sans-serif;font-size:30px;letter-spacing:-.03em;line-height:1;text-transform:uppercase}
+.collab p{font-family:Serif,serif;font-style:italic;font-size:17px;color:#d6d0cc;margin:8px 0 16px}
+.mail{display:block;padding:15px;border-radius:14px;background:var(--fg);color:#070707;text-decoration:none;font-family:Black,sans-serif;font-size:17px;letter-spacing:-.01em;
+  box-shadow:0 0 0 1px rgba(var(--hal),.4),0 0 26px rgba(var(--hal),.35)}
+.small{display:flex;gap:10px;margin-top:10px}
+.small a,.small button{flex:1;padding:12px;border-radius:12px;border:1px solid #2b2827;background:#0f0e0e;color:var(--fg);font:600 13px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+footer{margin-top:34px;text-align:center;color:#5e5b59;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo glow">VIDASMERC</div>
+    <div class="sub glow">odkrywa</div>
+    <div class="tag">dark documentary · ludzie · muzyka · tatuaż · sztuka</div>
+  </header>
+
+  <div class="row">
+    <a class="btn" href="https://www.youtube.com/@VidaSmerc" data-yt="@VidaSmerc"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube</a>
+    <a class="btn" href="https://www.instagram.com/vidasmercvideo/"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>Instagram</a>
+  </div>
+
+  <h2>Najnowszy</h2>
+  <a class="ep big" href="https://www.youtube.com/watch?v=X8rfY8kR_ds" data-yt="watch?v=X8rfY8kR_ds">
+  <div class=th><img loading="eager" src="https://i.ytimg.com/vi/X8rfY8kR_ds/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/X8rfY8kR_ds/hqdefault.jpg'" alt=""><span class=dur>49 min</span></div>
+  <div class=tx><span class=new>nowy odcinek</span><b>Antonina Gutkind</b><i>„Z tym trzeba się urodzić” – największa bzdura o śpiewaniu</i></div>
+</a>
+
+  <h2>Wywiady <i>9 rozmów</i></h2>
+  <a class="ep" href="https://www.youtube.com/watch?v=iFrdXBjymw8" data-yt="watch?v=iFrdXBjymw8">
+  <div class=th><img loading="lazy" src="https://i.ytimg.com/vi/iFrdXBjymw8/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/iFrdXBjymw8/hqdefault.jpg'" alt=""><span class=dur>33 min</span></div>
+  <div class=tx><b>DJ Raketka</b><i>17 lat nocnego życia. Co to robi z człowiekiem?</i></div>
+</a>
+<a class="ep" href="https://www.youtube.com/watch?v=7ESlaRSpjQ8" data-yt="watch?v=7ESlaRSpjQ8">
+  <div class=th><img loading="lazy" src="https://i.ytimg.com/vi/7ESlaRSpjQ8/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7ESlaRSpjQ8/hqdefault.jpg'" alt=""><span class=dur>54 min</span></div>
+  <div class=tx><b>SIKSA</b><i>Czy to jeszcze bunt, czy już kontrola?</i></div>
+</a>
+<a class="ep" href="https://www.youtube.com/watch?v=Syw-KrAlmFo" data-yt="watch?v=Syw-KrAlmFo">
+  <div class=th><img loading="lazy" src="https://i.ytimg.com/vi/Syw-KrAlmFo/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Syw-KrAlmFo/hqdefault.jpg'" alt=""><span class=dur>59 min</span></div>
+  <div class=tx><b>Agnieszka Soleil</b><i>Dlaczego dready są czymś więcej niż fryzura</i></div>
+</a>
+<a class="ep" href="https://www.youtube.com/watch?v=t7wSWmXoMOM" data-yt="watch?v=t7wSWmXoMOM">
+  <div class=th><img loading="lazy" src="https://i.ytimg.com/vi/t7wSWmXoMOM/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/t7wSWmXoMOM/hqdefault.jpg'" alt=""><span class=dur>61 min</span></div>
+  <div class=tx><b>Piotr Zin / DOPELORD</b><i>Dopelord od środka – muzyka, trasy, sala prób</i></div>
+</a>
+<a class="ep" href="https://www.youtube.com/watch?v=upIkAE4pCYk" data-yt="watch?v=upIkAE4pCYk">
+  <div class=th><img loading="lazy" src="https://i.ytimg.com/vi/upIkAE4pCYk/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/upIkAE4pCYk/hqdefault.jpg'" alt=""><span class=dur>50 min</span></div>
+  <div class=tx><b>Piotr Wolfram</b><i>Pół wieku pracy przy koncertach</i></div>
+</a>
+<a class="ep" href="https://www.youtube.com/watch?v=i7jbPqQelTc" data-yt="watch?v=i7jbPqQelTc">
+  <div class=th><img loading="lazy" src="https://i.ytimg.com/vi/i7jbPqQelTc/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/i7jbPqQelTc/hqdefault.jpg'" alt=""><span class=dur>35 min</span></div>
+  <div class=tx><b>Niebieski Robi Kreski</b><i>Niebieski robi kreski, ale dlaczego? Graffiti Warszawy</i></div>
+</a>
+<a class="ep" href="https://www.youtube.com/watch?v=kR0vCtOLoeI" data-yt="watch?v=kR0vCtOLoeI">
+  <div class=th><img loading="lazy" src="https://i.ytimg.com/vi/kR0vCtOLoeI/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/kR0vCtOLoeI/hqdefault.jpg'" alt=""><span class=dur>32 min</span></div>
+  <div class=tx><b>Kierowca ZTM</b><i>Praca kierowcy autobusu ZTM Warszawa – anonimowy wywiad</i></div>
+</a>
+<a class="ep" href="https://www.youtube.com/watch?v=rBqWWgQn4Wc" data-yt="watch?v=rBqWWgQn4Wc">
+  <div class=th><img loading="lazy" src="https://i.ytimg.com/vi/rBqWWgQn4Wc/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/rBqWWgQn4Wc/hqdefault.jpg'" alt=""><span class=dur>40 min</span></div>
+  <div class=tx><b>Black Peony Piercing</b><i>Needle piercing – ból czy przyjemność?</i></div>
+</a>
+
+  <section class="collab">
+    <div class="big glow">Video komercyjne</div>
+    <p>reklama · teledysk · event · dokument</p>
+    <a class="mail" href="mailto:vidasmerc@gmail.com?subject=Video%20%E2%80%94%20zapytanie">vidasmerc@gmail.com</a>
+    <div class="small">
+      <a href="https://www.youtube.com/watch?v=zZwklt858ik" data-yt="watch?v=zZwklt858ik">Showreel 2025</a>
+      <button type="button" id="copy">Kopiuj e-mail</button>
+    </div>
+  </section>
+
+  <footer>VIDASMERC · Warszawa</footer>
+</main>
+<script>
+/* Open YouTube links straight in the app on phones (Instagram's in-app browser otherwise keeps them inside),
+   same approach as deep-link shorteners: Android intent with browser fallback, iOS app scheme with web fallback. */
+(function () {
+  var ua = navigator.userAgent || '';
+  var android = /android/i.test(ua), ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  document.querySelectorAll('a[data-yt]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var path = a.getAttribute('data-yt'), web = a.href;
+      if (android) {
+        e.preventDefault();
+        location.href = 'intent://www.youtube.com/' + path + '#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+      } else if (ios) {
+        e.preventDefault();
+        var t = Date.now();
+        location.href = 'vnd.youtube://www.youtube.com/' + path;
+        setTimeout(function () { if (!document.hidden && Date.now() - t < 3000) location.href = web; }, 1400);
+      }
+    });
+  });
+  var c = document.getElementById('copy');
+  c.addEventListener('click', function () {
+    var m = 'vidasmerc@gmail.com';
+    (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(function () { c.textContent = 'Skopiowano ✓'; },
+      function () { prompt('E-mail:', m); });
+  });
+})();
+</script>
+</body>
+</html>
