@@ -1,0 +1,65 @@
+name: Dodaj odcinek
+run-name: ${{ github.event_name == 'workflow_dispatch' && 'Dodaj odcinek' || 'Sprawdzenie kanału' }}
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:   # try it out whenever this file changes
+    branches: [main]
+    paths: [".github/workflows/dodaj.yml"]
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "Link do filmu na YouTube (puste = sprawdź kanał)"
+        required: false
+        type: string
+      guest:
+        description: "Gość, duży napis (puste = z tytułu filmu)"
+        required: false
+        type: string
+      title:
+        description: "Tytuł pod spodem (puste = z YouTube)"
+        required: false
+        type: string
+      remove:
+        description: "Usuń ten film ze strony"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: dodaj
+  cancel-in-progress: false
+
+jobs:
+  dodaj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet --upgrade yt-dlp
+      - name: Zbuduj stronę
+        env:
+          LINK: ${{ inputs.link }}
+          GUEST: ${{ inputs.guest }}
+          TITLE: ${{ inputs.title }}
+          REMOVE: ${{ inputs.remove }}
+        run: python gen/build.py --button
+      - name: Opublikuj, jeśli coś się zmieniło
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add gen/links.json index.html
+          if git diff --cached --quiet; then echo "bez zmian"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "update links"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

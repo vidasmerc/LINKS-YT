@@ -1,0 +1,84 @@
+{
+  "channel": "https://www.youtube.com/@VidaSmerc",
+  "channel_videos": "https://www.youtube.com/@VidaSmerc/videos",
+  "instagram": "https://www.instagram.com/vidasmercvideo/",
+  "email": "vidasmerc@gmail.com",
+  "showreel": "zZwklt858ik",
+  "auto_add_min_minutes": 20,
+  "auto_add_after": "X8rfY8kR_ds",
+  "interviews": [
+    {
+      "id": "X8rfY8kR_ds",
+      "guest": "Antonina Gutkind",
+      "title": "„Z tym trzeba się urodzić” – największa bzdura o śpiewaniu",
+      "min": 49
+    },
+    {
+      "id": "iFrdXBjymw8",
+      "guest": "DJ Raketka",
+      "title": "17 lat nocnego życia. Co to robi z człowiekiem?",
+      "min": 33
+    },
+    {
+      "id": "7ESlaRSpjQ8",
+      "guest": "SIKSA",
+      "title": "Czy to jeszcze bunt, czy już kontrola?",
+      "min": 54
+    },
+    {
+      "id": "Syw-KrAlmFo",
+      "guest": "Agnieszka Soleil",
+      "title": "Dlaczego dready są czymś więcej niż fryzura",
+      "min": 59
+    },
+    {
+      "id": "t7wSWmXoMOM",
+      "guest": "Piotr Zin / DOPELORD",
+      "title": "Dopelord od środka – muzyka, trasy, sala prób",
+      "min": 61
+    },
+    {
+      "id": "upIkAE4pCYk",
+      "guest": "Piotr Wolfram",
+      "title": "Pół wieku pracy przy koncertach",
+      "min": 50
+    },
+    {
+      "id": "i7jbPqQelTc",
+      "guest": "Niebieski Robi Kreski",
+      "title": "Niebieski robi kreski, ale dlaczego? Graffiti Warszawy",
+      "min": 35
+    },
+    {
+      "id": "kR0vCtOLoeI",
+      "guest": "Kierowca ZTM",
+      "title": "Praca kierowcy autobusu ZTM Warszawa – anonimowy wywiad",
+      "min": 32
+    },
+    {
+      "id": "rBqWWgQn4Wc",
+      "guest": "Black Peony Piercing",
+      "title": "Needle piercing – ból czy przyjemność?",
+      "min": 40
+    }
+  ],
+  "exclude": [
+    "9RUYyQ2SU98",
+    "eoknAyhK6LQ",
+    "9yb-E6oDmrA",
+    "bFrHlAemM7k",
+    "zf2Wqg9sPKk",
+    "5iC_ETN6sww",
+    "H9uiGJ8feV0",
+    "YcPQyzDC6ME",
+    "uVi_u5u5gMs",
+    "QH8268dxHq4"
+  ],
+  "name": "Vitali Charniak",
+  "role": "Video production / DOP",
+  "services": "Documentary · Interviews · Commercial · Music videos",
+  "phone": "",
+  "city": "Warsaw, Poland",
+  "portfolio": "htEOd4z1hR8",
+  "linkedin": "https://www.linkedin.com/in/vidasmerc/"
+}
