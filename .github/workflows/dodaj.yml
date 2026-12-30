@@ -1,17 +1,11 @@
 name: Dodaj odcinek
-run-name: ${{ github.event_name == 'workflow_dispatch' && 'Dodaj odcinek' || 'Sprawdzenie kanału' }}
 
 on:
-  schedule:
-    - cron: "17 * * * *"
-  push:   # try it out whenever this file changes
-    branches: [main]
-    paths: [".github/workflows/dodaj.yml"]
   workflow_dispatch:
     inputs:
       link:
-        description: "Link do filmu na YouTube (puste = sprawdź kanał)"
-        required: false
+        description: "Link do filmu na YouTube"
+        required: true
         type: string
       guest:
         description: "Gość, duży napis (puste = z tytułu filmu)"

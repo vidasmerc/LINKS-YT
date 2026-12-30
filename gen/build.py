@@ -5,7 +5,7 @@
                                     (>= auto_add_min_minutes, newer than "auto_add_after", not in "exclude")
   python gen/build.py --button   -> what the button on GitHub does: env LINK, GUEST, TITLE, REMOVE
 
-GitHub runs it by itself: .github/workflows/dodaj.yml (every hour, and by the button).
+GitHub runs it only by the button: .github/workflows/dodaj.yml. Nothing is added by itself.
 Edit links.json by hand to rename guests/titles, reorder, or remove episodes."""
 import json, os, re, sys, html, subprocess, urllib.parse, urllib.request
 
@@ -96,7 +96,7 @@ def button(c, link, guest='', title='', remove=False):
     if remove:
         if old and len(c['interviews']) == 1: sys.exit('the last episode cannot be removed')
         c['interviews'] = [i for i in c['interviews'] if i['id'] != v]
-        if v not in c['exclude']: c['exclude'].append(v)      # so that the hourly check does not bring it back
+        if v not in c['exclude']: c['exclude'].append(v)      # so that --update does not bring it back
         print('REMOVED:', v)
     elif old:
         old['guest'], old['title'] = guest or old['guest'], title or old['title']
@@ -173,11 +173,11 @@ def publish():   # site/ is a git repo -> github.com/vidasmerc/LINKS-YT (GitHub 
 if __name__ == '__main__':
     cfg = load()
     env = lambda k: os.environ.get(k, '').strip()
-    if '--button' in sys.argv and env('LINK'):
+    if '--button' in sys.argv:
         button(cfg, env('LINK'), env('GUEST'), env('TITLE'), env('REMOVE') == 'true')
-    elif '--update' in sys.argv or '--button' in sys.argv:
+    elif '--update' in sys.argv:
         try: update(cfg)
-        except RuntimeError as e:      # YouTube sometimes refuses GitHub; the next hour tries again
+        except RuntimeError as e:
             print('::warning::' + str(e).replace('\n', ' '))
     build(cfg)
     if '--publish' in sys.argv and not publish(): sys.exit('NOT published, see the git message above')
